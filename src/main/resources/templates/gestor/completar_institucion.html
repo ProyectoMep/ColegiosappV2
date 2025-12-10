@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Completar información de la institución</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body class="bg-page">
+    <header class="bg-mep text-white py-2 shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <img th:src="@{/img/mep-logo.png}" alt="MEP" height="36" />
+                <h1 class="h6 m-0 fw-semibold">Panel del Gestor</h1>
+            </div>
+            <a th:href="@{/logout}" class="btn btn-light btn-sm">Cerrar sesión</a>
+        </div>
+    </header>
+    <main class="container my-4">
+        <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-4 text-center">Completar información de la institución</h2>
+                <form th:action="@{/gestor/completar-institucion}" th:object="${institucion}" method="post">
+                    <!-- Campo oculto para mantener el ID -->
+                    <input type="hidden" th:field="*{id}" />
+                    <div class="mb-3">
+                        <label class="form-label" for="nombre">Nombre de la institución</label>
+                        <input type="text" id="nombre" class="form-control" th:field="*{nombre}" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="localidad">Localidad</label>
+                        <input type="text" id="localidad" class="form-control" th:field="*{localidad}" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="direccionPrincipal">Dirección</label>
+                        <input type="text" id="direccionPrincipal" class="form-control" th:field="*{direccionPrincipal}" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="correo">Correo institucional</label>
+                        <input type="email" id="correo" class="form-control" th:field="*{correo}" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="telefono">Teléfono institucional</label>
+                        <input type="text" id="telefono" class="form-control" th:field="*{telefono}" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="mision">Misión</label>
+                        <textarea id="mision" class="form-control" th:field="*{mision}" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="vision">Visión</label>
+                        <textarea id="vision" class="form-control" th:field="*{vision}" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Grados académicos que ofrece</label>
+                        <div class="row row-cols-2 row-cols-md-3">
+                            <div class="form-check" th:each="grado : ${grados}">
+                                <input class="form-check-input" type="checkbox" name="gradosSeleccionados" th:id="${#ids.prev('grado-') + grado}" th:value="${grado}" />
+                                <label class="form-check-label" th:for="${#ids.prev('grado-') + grado}" th:text="${grado}"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Jornadas disponibles</label>
+                        <div class="row row-cols-2 row-cols-md-4">
+                            <div class="form-check" th:each="jornada : ${jornadas}">
+                                <input class="form-check-input" type="checkbox" name="jornadasSeleccionadas" th:id="${#ids.prev('jornada-') + jornada}" th:value="${jornada}" />
+                                <label class="form-check-label" th:for="${#ids.prev('jornada-') + jornada}" th:text="${jornada}"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="cuposPorGrado">Cupos disponibles por grado</label>
+                        <textarea id="cuposPorGrado" name="cuposPorGrado" class="form-control" placeholder="Ejemplo: Primero:30,Segundo:25" rows="2"></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-mep">Guardar información</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
